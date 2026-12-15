@@ -1,0 +1,96 @@
+{
+  "repo": "es-str",
+  "title": "ESSTR",
+  "subtitle": "Trim precisely. Preserve content.",
+  "description": "The two whitespace margins dissolve while the central string remains intact.",
+  "versions": {
+    "sieve": "15ce4ab6d9b5021e63f156a1c1683f36158a179f",
+    "phasor": "00c45d604b15c9178000f2b9d264e4b5a2deba2d"
+  },
+  "viewBox": [
+    0,
+    0,
+    1200,
+    400
+  ],
+  "duration": 8000,
+  "fps": 16,
+  "svgSha256": "4da82ebec09926c922b15d44daf619ad4fb0cb13363ffde48a0c916e8bdf5a82",
+  "stillSha256": "25cfeec74dfbc8ae39b39dfa2f7680aa04a80005b57a0a2da2a8f2a73fac1530",
+  "sieveReport": {
+    "strategy": "dyadic",
+    "objective": "playback",
+    "width": 216,
+    "height": 156,
+    "columns": 216,
+    "rows": 156,
+    "cells": 33696,
+    "intervals": 128,
+    "sampleCount": 4346784,
+    "durationMs": 8000,
+    "fps": 16,
+    "bytes": 251343,
+    "staticCells": 32843,
+    "dynamicCells": 853,
+    "changedCells": 3084,
+    "loopSeamCells": 0,
+    "cohorts": 421,
+    "tracks": 118,
+    "paths": 119,
+    "geometryCopies": 5501,
+    "selectionScore": 734671,
+    "candidateBytes": {
+      "frames": 547946,
+      "cohorts": 213397,
+      "intervals": 231190,
+      "dyadic": 251343,
+      "hybrid": 251343
+    },
+    "candidateMetrics": {
+      "frames": {
+        "bytes": 547946,
+        "tracks": 1,
+        "paths": 2,
+        "geometryCopies": 17043,
+        "score": 2195880,
+        "peakVisibleTracks": 1
+      },
+      "cohorts": {
+        "bytes": 213397,
+        "tracks": 421,
+        "paths": 422,
+        "geometryCopies": 853,
+        "score": 1937813
+      },
+      "intervals": {
+        "bytes": 231190,
+        "tracks": 443,
+        "paths": 444,
+        "geometryCopies": 2036,
+        "score": 2045718,
+        "peakVisibleTracks": 87
+      },
+      "dyadic": {
+        "bytes": 251343,
+        "tracks": 118,
+        "paths": 119,
+        "geometryCopies": 5501,
+        "score": 734671,
+        "peakVisibleTracks": 5
+      },
+      "hybrid": {
+        "bytes": 251343,
+        "tracks": 118,
+        "paths": 119,
+        "geometryCopies": 5501,
+        "score": 734671,
+        "peakVisibleTracks": 5
+      }
+    },
+    "skippedCandidates": [],
+    "skipReasons": {},
+    "frameError": "zero at sampled grid states",
+    "continuousError": "not certified"
+  },
+  "phasorReport": null
+}
