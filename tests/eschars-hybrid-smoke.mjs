@@ -8,7 +8,7 @@ import { createComToolRunner } from '../../extendscript-toolchain/src/comtool-co
 
 var ROOT = dirname(fileURLToPath(import.meta.url));
 var PROJECT = join(ROOT, '..');
-var ACCEL = join(PROJECT, 'dist', 'ESSTR.accel.jsx');
+var ACCEL = join(PROJECT, 'dist', process.argv.includes('--min')?'ESSTR.accel.min.jsx':'ESSTR.accel.jsx');
 var COM = createComToolRunner();
 
 if (!existsSync(ACCEL)) { console.error('hybrid-smoke: build first (npm run build:accel)'); process.exit(1); }
@@ -19,7 +19,7 @@ var probePath = join(probeDir, 'esstr-hybrid-smoke.jsx');
 var accelPath = ACCEL.replace(/\\/g, '/');
 
 var src = [
-  '#target illustrator',
+  '(function(){var g=$.global,names=["ESSTR","ESCHARS","ESB64","ESPAK","ESPACK","__ESPAK_LIBRARIES__","atob","btoa"],saved=[],i;for(i=0;i<names.length;i++)saved[i]=[Object.prototype.hasOwnProperty.call(g,names[i]),g[names[i]]];var folders=ExternalObject.searchFolders;try{',
   '$.global["ESSTR"] = null;',
   '$.global["ESCHARS"] = null;',
   '$.global["ESB64"] = null;',
@@ -80,13 +80,13 @@ var src = [
   'check("surrogate skipped ESCHARS", out.calls === before, "calls=" + out.calls + " before=" + before);',
   'out.finalStatus = ESSTR.escharsStatus();',
   'check("trim surface loaded lazily", out.finalStatus && out.finalStatus.trimLoaded === true, "reason=" + (out.finalStatus && out.finalStatus.trimReason));',
-  'out;',
+  'return out;}finally{try{if(g.ESSTR&&g.ESSTR!==saved[0][1])g.ESSTR.disableNativeGate();if(g.ESCHARS&&g.ESCHARS!==saved[1][1])g.ESCHARS.unload();}catch(e){}ExternalObject.searchFolders=folders;for(i=names.length-1;i>=0;i--){try{if(saved[i][0])g[names[i]]=saved[i][1];else delete g[names[i]];}catch(e){}}}})();',
   ''
 ].join('\n');
 writeFileSync(probePath, src, 'utf8');
 
 var env = await COM.run(
-  ['eval', '--file', probePath.replace(/\\/g, '/'), '--launch'],
+  ['eval', '--file', probePath.replace(/\\/g, '/')],
   { timeoutMs: 300000 }
 );
 if (!env.ok) { console.error('hybrid-smoke: COM error: ' + JSON.stringify(env).slice(0, 1500)); process.exit(1); }

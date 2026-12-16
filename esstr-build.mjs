@@ -195,6 +195,8 @@ async function buildAccel() {
   var mergeApi = await import(new URL('../espack/espack-merge.mjs', import.meta.url).href);
   var libraries = await import(new URL('../espack/espack-libraries.mjs', import.meta.url).href);
   var payload = readFileSync(dll);
+  var upstream=JSON.parse(readFileSync(escharsManifest,'utf8'));
+  if(!upstream.libraries.some(l=>l.id==='eschars'&&l.version===escharsPackage.version)) throw new Error('ESCHARS dependency identity mismatch');
   var library = libraries.libraryFromFile({
     id: 'esstr',
     version: packageInfo.version,
@@ -220,10 +222,10 @@ async function buildAccel() {
     cacheDir: '',
     payloads: [{
       name: 'ESSTRTrim',
-      version: '1',
+      version: '2',
       len: payload.length,
       b64: payload.toString('base64'),
-      fileName: 'ESSTRTrim_v1.dll'
+      fileName: 'ESSTRTrim_v2.dll'
     }],
     accel: null,
     libraries: [library],

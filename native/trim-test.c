@@ -22,7 +22,10 @@ __declspec(dllimport) void WINAPI ExitProcess(unsigned int uExitCode);
 typedef esabi_error (ESABI_CALL *EsFn)(esabi_value* argv, esabi_long argc, esabi_value* retval);
 typedef void (ESABI_CALL *EsFreeMemFn)(void* p);
 
-__attribute__((used)) unsigned int _fltused = 0;
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((used))
+#endif
+unsigned int _fltused = 0;
 
 static unsigned long c_strlen(const char* s)
 {
