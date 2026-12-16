@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero/hero-still.svg">
-  <img src="assets/readme-hero/hero.svg" alt="ESSTR. Trim precisely. Preserve content. The two whitespace margins dissolve while the central string remains intact." width="100%">
+  <img src="assets/readme-hero/hero.svg" alt="ESSTR. Trim precisely. Preserve content. Leading and trailing whitespace is removed from a concrete string while its internal space and outlined glyph geometry remain unchanged." width="100%">
 </picture>
 
 String Whitespace Methods for Adobe ExtendScript (ES3)
